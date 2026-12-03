@@ -1,0 +1,65 @@
+MOVIMIENTO DEL PORTAFOLIO DE CAMILO VALERO
+
+Dirección creativa
+
+La fotografía de partido y la tipografía condensada conservan el protagonismo.
+La portada abre como una secuencia breve. La imagen se asienta primero, CAMILO
+y VALERO se revelan en dos tiempos, y la posición y los botones completan la
+entrada. El 31 de contorno funciona como un dorsal de fondo. El desplazamiento
+de la foto se limita a 24 px en pantallas amplias con puntero preciso.
+
+El resto de la página repite el ritmo de corte, desplazamiento breve y pausa,
+con el verde reservado para los puntos de atención. El cierre recupera el
+contraste blanco y verde y una línea diagonal inspirada en las marcas del campo.
+
+Intervenciones
+
+- Perfil. Titulares enmascarados, cuatro atributos escalonados con intervalos
+  de 55 ms y una línea de acento que recorre la ficha deportiva.
+- Vídeos. Barrido sobre la parte superior de la portada y respuesta al puntero,
+  al foco y a la reproducción. Se conservan los controles nativos, las tres
+  portadas, la pausa entre reproductores y la carga sin precarga.
+- Estadísticas. Contadores de 660 ms al entrar en pantalla. El valor real
+  permanece disponible para lectores de pantalla. Los goles reciben una
+  pausa breve y un tratamiento visual propio en los dos bloques.
+- Trayectoria. Una línea verde responde a la posición del scroll y marca los
+  nodos recorridos. Los textos se revelan por etapa, con los nodos fijos.
+- Galería. Cortes laterales, zoom fotográfico breve y ampliación en un diálogo
+  nativo con entrada y salida. Escape cierra y devuelve el foco a la foto.
+- Contacto. El título entra por líneas y los botones responden al foco, al
+  puntero y a la pulsación. Se mantienen los destinos de los enlaces.
+
+Decisiones técnicas
+
+CSS define las máscaras, las curvas, la duración y las microinteracciones.
+Intersection Observer activa los revelados una vez y limita el trabajo de
+scroll a las regiones pertinentes. requestAnimationFrame coordina los
+contadores y el progreso de la línea. Web Animations API se usa en la salida
+de la galería para cerrar el diálogo al terminar la transición.
+
+Se evaluó GSAP. La secuencia y el progreso visual se resuelven con el
+navegador, por lo que añadir esa librería no aportaba una mejora suficiente.
+El CSS y JavaScript nuevos suman unos 16 KB sin compresión. Las fuentes
+existentes no cambiaron. No hay compilación ni dependencias nuevas.
+El sitio utiliza rutas relativas y conserva la estructura de GitHub Pages.
+
+prefers-reduced-motion desactiva entradas, contadores y parallax. Sin
+JavaScript se conservan los textos, los valores y los reproductores nativos.
+La ampliación de la galería requiere JavaScript.
+
+Comprobaciones
+
+- Capturas y pruebas en Chromium a 1440 × 900 y 390 × 844. Verificación
+  adicional a 320 × 720, sin desbordamiento horizontal en las tres vistas.
+- Reproducción de los tres MP4 en escritorio y móvil emulado, pausa del vídeo
+  anterior al iniciar otro y ausencia de solicitudes MP4 en la carga inicial.
+- Galería con Escape y retorno de foco, progreso de la trayectoria, resultado
+  del contador, modo de movimiento reducido y lectura sin JavaScript.
+- Comprobación adicional de controles de vídeo con CPU ralentizada 4× en
+  emulación móvil. No equivale a una medición en un teléfono físico.
+- Comparación con la versión publicada para verificar que los datos, los
+  textos, las fotos, los vídeos y los enlaces de contacto se conservaron.
+- Segunda revisión visual para restituir el contraste del nombre y separar
+  el movimiento de los textos de los nodos de la trayectoria.
+
+La intervención se encuentra en la copia del Escritorio.
