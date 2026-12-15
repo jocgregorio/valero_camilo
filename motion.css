@@ -157,35 +157,19 @@ h2 .motion-mask:last-child:nth-child(2) .motion-line { color: var(--muted); }
 }
 
 @media (max-width: 750px) {
-  .hero {
-    --hero-photo-height: clamp(430px, 125vw, 570px);
-    display: block;
-    height: auto;
-    min-height: 0;
-    max-height: none;
-    padding-top: calc(var(--hero-photo-height) - 155px);
-  }
+  .hero { height: max(650px, calc(100svh - 72px)); }
   .hero-photo {
-    height: var(--hero-photo-height);
-    object-position: 36% center;
+    top: -88px;
+    object-position: 52% center;
     scale: 1;
     translate: none;
   }
   .hero-shade {
-    bottom: auto;
-    height: var(--hero-photo-height);
-    background: linear-gradient(0deg, var(--bg), rgb(13 19 23 / 76%) 21%, transparent 49%);
+    background: linear-gradient(0deg, var(--bg) 14%, transparent 77%),
+      linear-gradient(90deg, rgb(7 16 26 / 72%), rgb(7 16 26 / 15%) 76%);
   }
-  .hero-number { inset: 16px auto auto 7%; font-size: clamp(64px, 17vw, 110px); }
-  .hero-content { padding: 8px 7% 26px; }
-  .hero-content > .eyebrow { margin-bottom: 12px; }
-  .hero-bottom { position: static; margin: 0 7%; padding-bottom: 20px; }
-  .hero-title {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 .18em;
-    font-size: clamp(43px, 11.6vw, 80px);
-  }
+  .hero-number { inset: 6% 8% auto auto; font-size: clamp(105px, 30vw, 168px); }
+  .hero-title { font-size: clamp(68px, 22vw, 112px); }
   .stats b { font-size: clamp(56px, 17vw, 88px); }
   .stats > div { padding-inline: 8px; }
   .player-sheet { padding-inline: clamp(16px, 6vw, 30px); }
