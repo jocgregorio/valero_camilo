@@ -157,14 +157,30 @@ h2 .motion-mask:last-child:nth-child(2) .motion-line { color: var(--muted); }
 }
 
 @media (max-width: 750px) {
-  .hero { height: max(650px, calc(100svh - 72px)); }
+  .hero {
+    --hero-photo-height: clamp(245px, 72vw, 430px);
+    display: block;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding-top: var(--hero-photo-height);
+  }
   .hero-photo {
-    object-position: 64% center;
+    height: var(--hero-photo-height);
+    object-position: 59% 36%;
     transform: scaleX(-1);
+    transform-origin: center top;
     scale: 1;
     translate: none;
   }
-  .hero-number { inset: 6% 8% auto auto; font-size: clamp(105px, 30vw, 168px); }
+  .hero-shade {
+    bottom: auto;
+    height: var(--hero-photo-height);
+    background: linear-gradient(0deg, var(--bg), transparent 30%);
+  }
+  .hero-number { inset: 16px 7% auto auto; font-size: clamp(64px, 17vw, 110px); }
+  .hero-content { padding: 18px 7% 26px; }
+  .hero-bottom { position: static; margin: 0 7%; padding-bottom: 20px; }
   .hero-title { font-size: clamp(68px, 22vw, 112px); }
   .stats b { font-size: clamp(56px, 17vw, 88px); }
   .stats > div { padding-inline: 8px; }
@@ -215,6 +231,10 @@ h2 .motion-mask:last-child:nth-child(2) .motion-line { color: var(--muted); }
   dialog[open] { animation: lightbox-in 300ms var(--motion-exit) both; }
   dialog[open]::backdrop { animation: fade-in 230ms linear both; }
   dialog.is-closing { animation: none; }
+}
+
+@media (max-width: 750px) and (prefers-reduced-motion: no-preference) {
+  .hero-photo { animation: none; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
