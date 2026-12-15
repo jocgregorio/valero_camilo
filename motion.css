@@ -84,7 +84,7 @@ h2 .motion-mask:last-child:nth-child(2) .motion-line { color: var(--muted); }
   scale: .085 1;
 }
 
-.video-frame:focus-within::after, .video-frame.is-playing::after { scale: 1 1; }
+.video-frame:focus-within::after { scale: 1 1; }
 
 .stats b { font-variant-numeric: tabular-nums; }
 .stats .stat-value { font: inherit; color: inherit; }
@@ -200,9 +200,8 @@ h2 .motion-mask:last-child:nth-child(2) .motion-line { color: var(--muted); }
   .motion-ready .player-sheet:not(.is-seen)::before { scale: 0 1; }
   .motion-ready .player-sheet.is-seen::before { animation: track-in 700ms var(--motion-exit) both; }
 
-  .video-frame.is-seen:not(.has-started)::before { animation: video-cut 700ms var(--motion-exit) both; }
+  .video-frame.is-seen::before { animation: video-cut 700ms var(--motion-exit) both; }
   .video-frame::after { transition: scale 420ms var(--motion-exit); }
-  .video-frame video { transform-origin: center bottom; transition: transform 390ms var(--motion-exit); }
   .photos button::after { transition: transform 380ms var(--motion-exit); }
   .photos button img { transition: transform 500ms var(--motion-exit); }
   .nav-contact, .button { transition: background var(--motion-fast), border-color var(--motion-fast), transform var(--motion-fast) var(--motion-exit); }
@@ -214,7 +213,6 @@ h2 .motion-mask:last-child:nth-child(2) .motion-line { color: var(--muted); }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .video-frame:not(.has-started):not(:focus-within):hover video { transform: scale(1.015); }
   .video-frame:hover::after { scale: 1 1; }
   .photos button:hover::after { transform: scaleX(1); }
   .photos button:hover img { transform: scale(1.06); }

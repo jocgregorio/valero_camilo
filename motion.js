@@ -6,6 +6,25 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  for (const link of document.querySelectorAll('.video-link[data-video-title]')) {
+    link.addEventListener('click', event => {
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const videoId = new URL(link.href).pathname.slice(1);
+      const player = document.createElement('iframe');
+      player.className = 'video-player';
+      player.title = link.dataset.videoTitle;
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&playsinline=1';
+      link.replaceWith(player);
+      player.focus();
+    });
+  }
+
   const lightbox = document.getElementById('lightbox');
   const lightboxImage = lightbox.querySelector('img');
   let opener;
@@ -51,20 +70,6 @@
     lightbox.classList.remove('is-closing');
     opener?.focus({ preventScroll: true });
   });
-
-  const players = [...document.querySelectorAll('#video video')];
-  for (const player of players) {
-    const frame = player.closest('.video-frame');
-    player.addEventListener('play', () => {
-      frame.classList.add('is-playing', 'has-started');
-      for (const other of players) {
-        if (other !== player) other.pause();
-      }
-    });
-    for (const event of ['pause', 'ended', 'emptied', 'error']) {
-      player.addEventListener(event, () => frame.classList.remove('is-playing'));
-    }
-  }
 
   if (!('IntersectionObserver' in window)) return;
 
