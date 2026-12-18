@@ -251,3 +251,20 @@ h2 .motion-mask:last-child:nth-child(2) .motion-line { color: var(--muted); }
 @keyframes track-in { from { scale: 0 1; } to { scale: 1 1; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lightbox-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.hero-blue-kit .hero-photo { object-position: left 74%; }
+.hero-blue-kit .hero-shade {
+  background: linear-gradient(270deg, #0d1317f5, #0d1317b8 35%, transparent 72%),
+    linear-gradient(0deg, var(--bg), transparent 25%);
+}
+@media (min-width: 751px) {
+  .hero-blue-kit .hero-content { text-align: right; }
+  .hero-blue-kit .actions { justify-content: flex-end; }
+  .hero-blue-kit .hero-number { right: auto; left: 7%; }
+}
+@media (max-width: 750px) {
+  .hero-blue-kit .hero-photo { top: -116px; object-position: 6% center; }
+  .hero-blue-kit .hero-shade {
+    background: linear-gradient(0deg, var(--bg) 18%, #0d1317a0 60%, transparent 84%);
+  }
+}
